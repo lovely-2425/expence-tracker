@@ -1,0 +1,29 @@
+:root { --ink: #1c2b3a; --paper: #f3f6f8; --card: #fff; --line: #c9d4dd; --in: #176b43; --out: #b3261e; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 1rem; font-family: system-ui, sans-serif; background: var(--paper); color: var(--ink); }
+header, main, footer { max-width: 60rem; margin: 0 auto; }
+main { display: grid; gap: 1rem; }
+section { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1rem; }
+.summary { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+.summary strong { display: block; font-size: 1.5rem; }
+#income { color: var(--in); }
+#expense, #error { color: var(--out); }
+form { display: grid; gap: .4rem; }
+input, select, button { font: inherit; padding: .6rem; border: 1px solid var(--line); border-radius: 6px; }
+button { background: var(--ink); color: #fff; cursor: pointer; }
+button:hover { opacity: .85; }
+:focus-visible { outline: 3px solid #2f7de1; outline-offset: 2px; }
+#list { list-style: none; padding: 0; }
+/* Use these classes on each <li> you create */
+#list li { display: flex; justify-content: space-between; gap: .5rem; padding: .6rem; border-left: 4px solid; margin-bottom: .5rem; }
+#list li.income { border-color: var(--in); }
+#list li.expense { border-color: var(--out); }
+
+@media (min-width: 600px) {
+  /* TODO (tablet): try two columns inside the form */
+}
+
+@media (min-width: 1024px) {
+  main { grid-template-columns: 1fr 1.4fr; align-items: start; }
+  .summary { grid-column: 1 / -1; }
+}
